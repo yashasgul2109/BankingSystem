@@ -1,0 +1,391 @@
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  background: #ffffff;
+  font-family: 'Inter', sans-serif;
+}
+
+/* LEFT BRANDING SECTION */
+
+.brand-section {
+  width: 48%;
+  min-height: 100vh;
+  background: linear-gradient(145deg, #071a3a, #102f62 65%, #174b91);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 60px 9%;
+}
+
+.brand-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.brand-logo,
+.mobile-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
+  color: white;
+  font-size: 24px;
+  font-weight: 800;
+  box-shadow: 0 5px 20px rgba(37, 99, 235, 0.3);
+}
+
+.brand-message {
+  margin-top: 125px;
+  max-width: 500px;
+}
+
+.brand-tag,
+.welcome-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #60a5fa;
+}
+
+.brand-message h1 {
+  font-size: clamp(38px, 4.5vw, 64px);
+  line-height: 1.15;
+  letter-spacing: -2.5px;
+  margin: 24px 0;
+  font-weight: 800;
+  color: white;
+}
+
+.brand-message h1 span {
+  color: #60a5fa;
+}
+
+.brand-message p {
+  color: #bdcce2;
+  line-height: 1.9;
+  font-size: 15px;
+  max-width: 400px;
+}
+
+.brand-footer {
+  margin-top: 120px;
+  color: #bdcce2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.security-dot {
+  width: 8px;
+  height: 8px;
+  background: #4ade80;
+  border-radius: 50%;
+}
+
+/* BACKGROUND DECORATION */
+
+.decorative-circle {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+}
+
+.circle-one {
+  width: 400px;
+  height: 400px;
+  right: -180px;
+  top: 15%;
+}
+
+.circle-two {
+  width: 600px;
+  height: 600px;
+  right: -280px;
+  top: 5%;
+}
+
+/* RIGHT LOGIN SECTION */
+
+.login-section {
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 30px;
+  background: #f8fafc;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background: white;
+  padding: 45px;
+  border: 1px solid #edf0f5;
+  border-radius: 20px;
+  box-shadow: 0 15px 50px rgba(15, 23, 42, 0.06);
+}
+
+.mobile-logo {
+  display: none;
+  color: #102f62;
+  margin-bottom: 40px;
+}
+
+.welcome-text {
+  margin-bottom: 35px;
+}
+
+.welcome-text h2 {
+  font-size: 29px;
+  font-weight: 800;
+  color: #10203e;
+  letter-spacing: -1px;
+  margin: 12px 0;
+}
+
+.welcome-text p {
+  color: #8490a3;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* INPUT FIELDS */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 23px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.form-group input {
+  width: 100%;
+  height: 49px;
+  padding: 0 15px;
+  border: 1px solid #dce3ed;
+  border-radius: 9px;
+  background: #fbfcfe;
+  color: #172554;
+  font-size: 13px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.form-group input::placeholder {
+  color: #a5afbd;
+}
+
+.form-group input:focus {
+  border-color: #2563eb;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+/* PASSWORD FIELD */
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 65px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* FORM OPTIONS */
+
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 5px 0 25px;
+  font-size: 12px;
+}
+
+.remember-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.remember-option input {
+  accent-color: #2563eb;
+  width: 15px;
+  height: 15px;
+}
+
+.forgot-password {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+/* LOGIN BUTTON */
+
+.login-button {
+  width: 100%;
+  height: 50px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(100deg, #2563eb, #174bba);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 7px 18px rgba(37, 99, 235, 0.2);
+  transition: 0.2s;
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+}
+
+.login-button span {
+  font-size: 20px;
+}
+
+/* BOTTOM SECTION */
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.login-divider span {
+  flex: 1;
+  height: 1px;
+  background: #edf0f5;
+}
+
+.login-divider p {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #a0aaba;
+}
+
+.security-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #8490a3;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.lock-icon {
+  min-width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #15803d;
+  font-weight: 800;
+}
+
+.login-bottom {
+  text-align: center;
+  color: #a0aaba;
+  font-size: 10px;
+  margin-top: 35px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .brand-section {
+    width: 40%;
+    padding: 40px 6%;
+  }
+
+  .brand-message h1 {
+    font-size: 42px;
+  }
+
+  .login-card {
+    padding: 35px 28px;
+  }
+}
+
+@media (max-width: 650px) {
+  .brand-section {
+    display: none;
+  }
+
+  .login-section {
+    padding: 25px 18px;
+  }
+
+  .login-card {
+    padding: 30px 23px;
+    box-shadow: none;
+    border: none;
+    background: transparent;
+  }
+
+  .mobile-logo {
+    display: flex;
+  }
+
+  .welcome-text h2 {
+    font-size: 26px;
+  }
+}
+.signup-link {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.signup-link a {
+  color: #2563eb;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.signup-link a:hover {
+  text-decoration: underline;
+}

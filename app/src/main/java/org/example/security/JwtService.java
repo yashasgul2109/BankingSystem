@@ -1,5 +1,7 @@
+
 package org.example.security;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Service;
@@ -16,65 +18,68 @@ public class JwtService {
                             .getBytes()
             );
 
-    // 3 minutes
-    private final long accessTokenExpiration =
-            3 * 60 * 1000;
+    private final long accessTokenExpiration = 3 * 60 * 1000;
 
-    // 15 days
     private final long refreshTokenExpiration =
             15L * 24 * 60 * 60 * 1000;
 
     public String generateAccessToken(String email) {
-
         return Jwts.builder()
                 .subject(email)
+                .claim("tokenType", "access")
                 .issuedAt(new Date())
-                .expiration(
-                        new Date(
-                                System.currentTimeMillis()
-                                        + accessTokenExpiration
-                        )
-                )
+                .expiration(new Date(
+                        System.currentTimeMillis() + accessTokenExpiration
+                ))
                 .signWith(secretKey)
                 .compact();
     }
 
     public String generateRefreshToken(String email) {
-
         return Jwts.builder()
                 .subject(email)
+                .claim("tokenType", "refresh")
                 .issuedAt(new Date())
-                .expiration(
-                        new Date(
-                                System.currentTimeMillis()
-                                        + refreshTokenExpiration
-                        )
-                )
+                .expiration(new Date(
+                        System.currentTimeMillis() + refreshTokenExpiration
+                ))
                 .signWith(secretKey)
                 .compact();
     }
-    public String extractEmail(String token) {
 
-    return Jwts.parser()
-            .verifyWith(secretKey)
-            .build()
-            .parseSignedClaims(token)
-            .getPayload()
-            .getSubject();
-}
-
-public boolean isTokenValid(String token) {
-
-    try {
-        Jwts.parser()
+    private Claims extractClaims(String token) {
+        return Jwts.parser()
                 .verifyWith(secretKey)
                 .build()
-                .parseSignedClaims(token);
-
-        return true;
-
-    } catch (Exception e) {
-        return false;
+                .parseSignedClaims(token)
+                .getPayload();
     }
-}
+
+    public String extractEmail(String token) {
+        return extractClaims(token).getSubject();
+    }
+
+    public boolean isAccessTokenValid(String token) {
+        try {
+            Claims claims = extractClaims(token);
+
+            return "access".equals(claims.get("tokenType", String.class))
+                    && claims.getSubject() != null;
+
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean isRefreshTokenValid(String token) {
+        try {
+            Claims claims = extractClaims(token);
+
+            return "refresh".equals(claims.get("tokenType", String.class))
+                    && claims.getSubject() != null;
+
+        } catch (Exception e) {
+            return false;
+        }
+    }
 }
